@@ -21,4 +21,12 @@ CamaraVision::descripcion() const {
     return "Camara de vision";
 }
 
+CamaraVision*
+CamaraVision::clonar() const {
+
+    return new CamaraVision(
+        *this
+    );
+}
+
 }

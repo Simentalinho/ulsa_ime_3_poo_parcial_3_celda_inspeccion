@@ -2,9 +2,11 @@
 
 namespace calidad {
 
-Bascula::Bascula(const std::string& id)
-    : Dispositivo(id),
-      desfase_(0.4) {
+Bascula::Bascula(
+    const std::string& id
+)
+: Dispositivo(id),
+  desfase_(0.4) {
 }
 
 bool Bascula::inspeccionar(
@@ -18,13 +20,25 @@ bool Bascula::inspeccionar(
            pesoMedido <= 15.0;
 }
 
-std::string Bascula::descripcion() const {
+std::string
+Bascula::descripcion() const {
+
     return "Bascula";
 }
 
 bool Bascula::calibrar() {
+
     desfase_ = 0.0;
+
     return true;
+}
+
+Bascula*
+Bascula::clonar() const {
+
+    return new Bascula(
+        *this
+    );
 }
 
 }

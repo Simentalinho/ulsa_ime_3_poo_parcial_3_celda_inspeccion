@@ -10,6 +10,7 @@ class CamaraVision final
     : public Dispositivo {
 
 public:
+
     explicit CamaraVision(
         const std::string& id
     );
@@ -19,6 +20,9 @@ public:
     ) const override;
 
     std::string descripcion()
+        const override;
+
+    CamaraVision* clonar()
         const override;
 };
 

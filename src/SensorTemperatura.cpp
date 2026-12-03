@@ -22,4 +22,12 @@ SensorTemperatura::descripcion() const {
     return "Sensor temperatura";
 }
 
+SensorTemperatura*
+SensorTemperatura::clonar() const {
+
+    return new SensorTemperatura(
+        *this
+    );
 }
+
+} // namespace calidad

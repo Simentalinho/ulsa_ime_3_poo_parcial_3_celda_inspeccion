@@ -3,15 +3,27 @@
 #include <string>
 
 #include "Dispositivo.h"
+#include "ReglaTemperatura.h"
 
 namespace calidad {
 
 class SensorTemperatura final
     : public Dispositivo {
 
+private:
+
+    ReglaTemperatura* regla_;
+
 public:
-    explicit SensorTemperatura(
-        const std::string& id
+
+    SensorTemperatura(
+        const std::string& id,
+        ReglaTemperatura* regla
+    );
+
+    SensorTemperatura(
+        const SensorTemperatura&
+        otro
     );
 
     bool inspeccionar(
@@ -20,6 +32,11 @@ public:
 
     std::string descripcion()
         const override;
+
+    SensorTemperatura*
+    clonar() const override;
+
+    ~SensorTemperatura();
 };
 
-} // namespace calidad
+}/ namespace calidad

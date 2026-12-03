@@ -15,13 +15,23 @@ private:
     double desfase_;
 
 public:
-    explicit Bascula(const std::string& id);
 
-    bool inspeccionar(const Pieza& pieza) const override;
+    explicit Bascula(
+        const std::string& id
+    );
 
-    std::string descripcion() const override;
+    bool inspeccionar(
+        const Pieza& pieza
+    ) const override;
 
-    bool calibrar() override;
+    std::string descripcion()
+        const override;
+
+    bool calibrar()
+        override;
+
+    Bascula* clonar()
+        const override;
 };
 
 }

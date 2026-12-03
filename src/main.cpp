@@ -5,6 +5,8 @@
 #include "CamaraVision.h"
 #include "SensorTemperatura.h"
 
+#include "CatalogoPrototipos.h"
+
 #include "CeldaInspeccion.h"
 #include "DatosTurno.h"
 #include "ReporteTurno.h"
@@ -13,34 +15,74 @@ using namespace calidad;
 
 int main() {
 
-    // Crear dispositivos
-    Bascula bascula("B-01");
-    CalibradorLaser laser("L-01");
-    CamaraVision camara("V-01");
-    SensorTemperatura sensor("T-01");
+    Bascula prototipoBascula("B-01");
 
-    // Crear celda de inspección
+    CalibradorLaser prototipoLaser(
+        "L-01"
+    );
+
+    CamaraVision prototipoCamara(
+        "V-01"
+    );
+
+    SensorTemperatura prototipoSensor(
+        "T-01"
+    );
+
+    CatalogoPrototipos catalogo;
+
+    catalogo.registrar(
+        "bascula",
+        &prototipoBascula
+    );
+
+    catalogo.registrar(
+        "laser",
+        &prototipoLaser
+    );
+
+    catalogo.registrar(
+        "camara",
+        &prototipoCamara
+    );
+
+    catalogo.registrar(
+        "sensor",
+        &prototipoSensor
+    );
+
     CeldaInspeccion celda;
 
-    // Agregar dispositivos
-    celda.agregarDispositivo(&bascula);
-    celda.agregarDispositivo(&laser);
-    celda.agregarDispositivo(&camara);
-    celda.agregarDispositivo(&sensor);
+    celda.agregarDispositivo(
+        catalogo.crear("bascula")
+    );
 
-    // Iniciar turno y calibrar dispositivos
+    celda.agregarDispositivo(
+        catalogo.crear("laser")
+    );
+
+    celda.agregarDispositivo(
+        catalogo.crear("camara")
+    );
+
+    celda.agregarDispositivo(
+        catalogo.crear("sensor")
+    );
+
     celda.iniciarTurno();
 
-    // Procesar todas las piezas
-    for (const Pieza& pieza : piezasDelTurno()) {
+    for (
+        const Pieza& pieza :
+        piezasDelTurno()
+    ) {
         celda.procesar(pieza);
     }
 
-    // Mostrar reporte
-    std::cout << "\n";
-    std::cout << celda.reporte();
+    std::cout << '\n';
 
-    // Crear reporte esperado
+    std::cout
+        << celda.reporte();
+
     ReporteTurno esperado(
         12,
         6,
@@ -52,11 +94,17 @@ int main() {
         }
     );
 
-    // Comparar resultados
-    if (celda.reporte() == esperado) {
-        std::cout << "\nReporte correcto\n";
-    } else {
-        std::cout << "\nReporte con diferencias\n";
+    if (
+        celda.reporte()
+        ==
+        esperado
+    ) {
+        std::cout
+            << "\nReporte correcto\n";
+    }
+    else {
+        std::cout
+            << "\nReporte con diferencias\n";
     }
 
     return 0;
