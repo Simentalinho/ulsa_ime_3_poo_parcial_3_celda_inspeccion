@@ -115,3 +115,60 @@ Aprendimos a usar clases abstractas y polimorfismo para que la celda pueda traba
 **¿Qué cambiarían de su proceso de trabajo como equipo?**
 
 Desde el inicio acordaríamos en qué repositorio y rama vamos a integrar el código. Avisaríamos al equipo al subir cambios y compilaríamos el proyecto completo después de cada integración. Así podríamos detectar a tiempo si falta subir un archivo o si el reporte del turno sale distinto al esperado.
+
+# 9. Semestral: prototipos y delegación
+
+## Dispositivos registrados como prototipos
+
+En la versión semestral se implementó el patrón Prototipo mediante el método virtual `clonar()` declarado en `Dispositivo`.
+
+Los dispositivos registrados como prototipos en el catálogo son:
+
+- Bascula
+- CalibradorLaser
+- CamaraVision
+- SensorTemperatura
+
+La clase `CatalogoPrototipos` almacena un prototipo de cada dispositivo y genera nuevas instancias utilizando `clonar()`. De esta manera la celda puede obtener dispositivos completamente configurados sin conocer su tipo concreto.
+
+---
+
+## Responsabilidad delegada
+
+Se implementó Delegación en la clase `SensorTemperatura`.
+
+En el tercer parcial la decisión de aceptar o rechazar una pieza según su temperatura estaba implementada directamente dentro de la clase.
+
+En el semestral esta responsabilidad fue delegada a un objeto colaborador de tipo `ReglaTemperatura`.
+
+La clase `SensorTemperatura` consulta al colaborador mediante:
+
+```cpp
+regla_->acepta(
+    pieza.temperatura()
+);
+```
+
+La lógica específica del rango permitido se implementó en la clase `ReglaTemperaturaNormal`.
+
+Gracias a esta decisión es posible cambiar el criterio de aceptación sin modificar la clase `SensorTemperatura`.
+
+---
+
+## Compilación y ejecución
+
+La compilación continúa realizándose mediante:
+
+```bash
+g++ -Wall -Wextra -std=c++17 -Iinclude src/*.cpp -o celda
+```
+
+La ejecución continúa realizándose mediante:
+
+```bash
+./celda
+```
+
+La diferencia respecto al tercer parcial es que los dispositivos ya no se agregan directamente a la celda. Ahora se registran como prototipos dentro de `CatalogoPrototipos` y la celda utiliza los clones generados por dicho catálogo.
+
+Además, `SensorTemperatura` utiliza Delegación para decidir si una pieza es aceptada o rechazada de acuerdo con su temperatura.
