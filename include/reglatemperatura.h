@@ -10,11 +10,8 @@ public:
         double temperatura
     ) const = 0;
 
-    virtual ReglaTemperatura* clonar()
-        const = 0;
-
     virtual ~ReglaTemperatura()
         = default;
 };
 
-} // namespace calidad
+}

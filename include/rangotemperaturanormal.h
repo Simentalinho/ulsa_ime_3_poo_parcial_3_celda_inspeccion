@@ -4,7 +4,7 @@
 
 namespace calidad {
 
-class RangoTemperaturaNormal
+class ReglaTemperaturaNormal
     : public ReglaTemperatura {
 
 public:
@@ -12,9 +12,6 @@ public:
     bool acepta(
         double temperatura
     ) const override;
-
-    RangoTemperaturaNormal*
-    clonar() const override;
 };
 
 }

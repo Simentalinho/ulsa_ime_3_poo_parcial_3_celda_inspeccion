@@ -3,17 +3,21 @@
 namespace calidad {
 
 SensorTemperatura::SensorTemperatura(
-    const std::string& id
+    const std::string& id,
+    ReglaTemperatura* regla
 )
-: Dispositivo(id) {
+: Dispositivo(id),
+  regla_(regla)
+{
 }
 
 bool SensorTemperatura::inspeccionar(
     const Pieza& pieza
 ) const {
 
-    return pieza.temperatura() >= 20.0 &&
-           pieza.temperatura() <= 35.0;
+    return regla_->acepta(
+        pieza.temperatura()
+    );
 }
 
 std::string
@@ -30,4 +34,4 @@ SensorTemperatura::clonar() const {
     );
 }
 
-} // namespace calidad
+}

@@ -21,11 +21,6 @@ public:
         ReglaTemperatura* regla
     );
 
-    SensorTemperatura(
-        const SensorTemperatura&
-        otro
-    );
-
     bool inspeccionar(
         const Pieza& pieza
     ) const override;
@@ -35,8 +30,6 @@ public:
 
     SensorTemperatura*
     clonar() const override;
-
-    ~SensorTemperatura();
 };
 
-}/ namespace calidad
+}

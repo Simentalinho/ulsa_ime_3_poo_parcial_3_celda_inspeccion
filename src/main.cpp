@@ -7,6 +7,8 @@
 
 #include "CatalogoPrototipos.h"
 
+#include "ReglaTemperaturaNormal.h"
+
 #include "CeldaInspeccion.h"
 #include "DatosTurno.h"
 #include "ReporteTurno.h"
@@ -14,6 +16,8 @@
 using namespace calidad;
 
 int main() {
+
+    // PROTOTIPOS
 
     Bascula prototipoBascula("B-01");
 
@@ -26,8 +30,11 @@ int main() {
     );
 
     SensorTemperatura prototipoSensor(
-        "T-01"
+        "T-01",
+        new ReglaTemperaturaNormal()
     );
+
+    // CATALOGO
 
     CatalogoPrototipos catalogo;
 
@@ -51,6 +58,8 @@ int main() {
         &prototipoSensor
     );
 
+    // CELDA ARMADA CON CLONES
+
     CeldaInspeccion celda;
 
     celda.agregarDispositivo(
@@ -69,19 +78,25 @@ int main() {
         catalogo.crear("sensor")
     );
 
+    // TURNO
+
     celda.iniciarTurno();
 
     for (
         const Pieza& pieza :
         piezasDelTurno()
     ) {
-        celda.procesar(pieza);
+        celda.procesar(
+            pieza
+        );
     }
 
     std::cout << '\n';
 
     std::cout
         << celda.reporte();
+
+    // REPORTE ESPERADO
 
     ReporteTurno esperado(
         12,
@@ -103,6 +118,7 @@ int main() {
             << "\nReporte correcto\n";
     }
     else {
+
         std::cout
             << "\nReporte con diferencias\n";
     }

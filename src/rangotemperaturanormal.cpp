@@ -1,61 +1,13 @@
-#include "SensorTemperatura.h"
+#include "ReglaTemperaturaNormal.h"
 
 namespace calidad {
 
-SensorTemperatura::
-SensorTemperatura(
-    const std::string& id,
-    ReglaTemperatura* regla
-)
-: Dispositivo(id),
-  regla_(regla)
-{
-}
-
-SensorTemperatura::
-SensorTemperatura(
-    const SensorTemperatura&
-    otro
-)
-: Dispositivo(otro),
-  regla_(
-      otro.regla_->clonar()
-  )
-{
-}
-
-bool
-SensorTemperatura::inspeccionar(
-    const Pieza& pieza
+bool ReglaTemperaturaNormal::acepta(
+    double temperatura
 ) const {
 
-    return regla_->acepta(
-        pieza.temperatura()
-    );
-}
-
-std::string
-SensorTemperatura::descripcion()
-const {
-
-    return
-    "Sensor temperatura";
-}
-
-SensorTemperatura*
-SensorTemperatura::clonar()
-const {
-
-    return new
-    SensorTemperatura(
-        *this
-    );
-}
-
-SensorTemperatura::
-~SensorTemperatura() {
-
-    delete regla_;
+    return temperatura >= 20.0 &&
+           temperatura <= 35.0;
 }
 
 }
