@@ -30,7 +30,7 @@ El dispositivo sigue siendo responsable de inspeccionar, pero delega el criterio
 La delegación permite modificar el comportamiento de inspección sin crear nuevas subclases de dispositivos.
 Si en el futuro cambia la regla de aceptación, basta con sustituir el objeto colaborador encargado de esa decisión.
 Esto reduce el acoplamiento y facilita la evolución del sistema.
-
+H-
 
 Los prototipos pertenecen al catálogo.
 Los objetos clonados pertenecen a la celda una vez que son agregados para el turno de inspección.
