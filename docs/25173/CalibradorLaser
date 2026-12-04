@@ -1,0 +1,16 @@
+# CalibradorLaser (Actualización Semestral: Prototipos y Delegación)
+
+## 1. Resumen de cambios
+En la versión del tercer parcial, `CalibradorLaser` tenía escrita directamente dentro de `inspeccionar()` la regla de aceptación (rango fijo entre `49.5` y `50.5` mm) y solo podía instanciarse directamente desde `main`. Para el proyecto semestral se aplicaron dos patrones de la Unidad VI:
+- **Patrón Prototipo (`clonar()`):** Permite duplicar instancias configuradas desde el catálogo sin conocer su tipo concreto.
+- **Delegación (`ReglaLongitud`):** Extrae la regla de aceptación a un objeto colaborador independiente.
+
+## 2. Implementación del Patrón Prototipo y Copia Profunda
+- **Método `clonar()`:** Sobrescribe `Dispositivo::clonar() const` utilizando retorno covariante (`CalibradorLaser* clonar() const override`) y construye una nueva instancia mediante `new CalibradorLaser(*this)`.
+- **Constructor de copia profunda:** Dado que `CalibradorLaser` posee un puntero dinámico (`ReglaLongitud* regla_`), se implementó la Regla de Tres (constructor de copia, operador de asignación `operator=` y destructor `~CalibradorLaser()`). Al clonar el dispositivo, también se invoca `regla_->clonar()` para que el clon tenga su propia instancia del criterio en memoria y no comparta punteros con el prototipo original.
+- **Estado de calibración:** Al clonar un `CalibradorLaser`, el clon hereda el valor actual de `desfase_` (por defecto `-0.3` mm si el prototipo no ha sido calibrado, o `0.0` mm si ya fue calibrado).
+
+## 3. Implementación de Delegación
+- **Responsabilidad delegada:** La evaluación de si la longitud medida cumple con la tolerancia permitida se delegó a la jerarquía `ReglaLongitud` (implementada por `ReglaLongitudNormal`, que evalúa el rango `[49.5, 50.5]`).
+- **Funcionamiento en `inspeccionar()`:** `CalibradorLaser` conserva la responsabilidad física de obtener la lectura del sensor aplicando su desfase (`largoMedido = pieza.largo() + desfase_`), y delega la decisión final retornando `regla_->evaluar(largoMedido)`.
+- **Cambio en tiempo de ejecución:** Mediante `setRegla(ReglaLongitud* nuevaRegla)` es posible sustituir el criterio de evaluación dinámicamente sin crear subclases de `CalibradorLaser`, validando que `nuevaRegla != nullptr` para evitar punteros nulos.
