@@ -24,6 +24,7 @@ ReporteTurno::ReporteTurno(
     if (inspeccionadas < 0 ||
         aceptadas < 0 ||
         aceptadas > inspeccionadas) {
+
         throw std::invalid_argument(
             "Los datos del reporte no son validos."
         );
@@ -32,6 +33,7 @@ ReporteTurno::ReporteTurno(
 
 // Registra una pieza inspeccionada.
 void ReporteTurno::registrarPieza(bool aceptada) {
+
     ++inspeccionadas_;
 
     if (aceptada) {
@@ -43,6 +45,7 @@ void ReporteTurno::registrarPieza(bool aceptada) {
 void ReporteTurno::registrarRechazo(
     const std::string& idDispositivo
 ) {
+
     if (!idDispositivo.empty()) {
         ++rechazos_[idDispositivo];
     }
@@ -50,17 +53,31 @@ void ReporteTurno::registrarRechazo(
 
 // Devuelve la cantidad de piezas inspeccionadas.
 int ReporteTurno::inspeccionadas() const {
+
     return inspeccionadas_;
 }
 
 // Devuelve la cantidad de piezas aceptadas.
 int ReporteTurno::aceptadas() const {
+
     return aceptadas_;
 }
 
 // Calcula la cantidad de piezas rechazadas.
 int ReporteTurno::rechazadas() const {
+
     return inspeccionadas_ - aceptadas_;
+}
+
+// Calcula el porcentaje de aceptación.
+double ReporteTurno::porcentajeAceptacion() const {
+
+    if (inspeccionadas_ == 0) {
+        return 0.0;
+    }
+
+    return (aceptadas_ * 100.0)
+           / inspeccionadas_;
 }
 
 // Compara los resultados de dos reportes.
@@ -93,9 +110,14 @@ std::ostream& operator<<(
        << r.rechazadas()
        << '\n';
 
+    os << "Porcentaje de aceptacion: "
+       << r.porcentajeAceptacion()
+       << "%\n";
+
     os << "Rechazos por dispositivo:\n";
 
     for (const auto& rechazo : r.rechazos_) {
+
         os << "  "
            << rechazo.first
            << ": "
