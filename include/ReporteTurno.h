@@ -27,26 +27,38 @@ public:
     ReporteTurno();
 
     // Constructor para inicializar un reporte con datos existentes.
-    ReporteTurno(int inspeccionadas, int aceptadas,
-                 const std::map<std::string, int>& rechazos);
+    ReporteTurno(
+        int inspeccionadas,
+        int aceptadas,
+        const std::map<std::string, int>& rechazos
+    );
 
     // Registra el resultado de la inspección de una pieza.
     void registrarPieza(bool aceptada);
 
     // Registra un rechazo asociado a un dispositivo.
-    void registrarRechazo(const std::string& idDispositivo);
+    void registrarRechazo(
+        const std::string& idDispositivo
+    );
 
     // Consultas de resultados del turno.
     [[nodiscard]] int inspeccionadas() const;
     [[nodiscard]] int aceptadas() const;
     [[nodiscard]] int rechazadas() const;
 
+    // Porcentaje de piezas aceptadas.
+    [[nodiscard]] double porcentajeAceptacion() const;
+
     // Compara dos reportes de inspección.
-    [[nodiscard]] bool operator==(const ReporteTurno& otro) const;
+    [[nodiscard]] bool operator==(
+        const ReporteTurno& otro
+    ) const;
 
     // Permite mostrar el reporte mediante un flujo de salida.
-    friend std::ostream& operator<<(std::ostream& os,
-                                    const ReporteTurno& r);
+    friend std::ostream& operator<<(
+        std::ostream& os,
+        const ReporteTurno& r
+    );
 };
 
-}
+} // namespace calidad
