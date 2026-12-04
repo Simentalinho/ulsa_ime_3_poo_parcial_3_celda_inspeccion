@@ -21,6 +21,10 @@ public:
         ReglaTemperatura* regla
     );
 
+    SensorTemperatura(
+        const SensorTemperatura& otro
+    );
+
     bool inspeccionar(
         const Pieza& pieza
     ) const override;
@@ -28,8 +32,8 @@ public:
     std::string descripcion()
         const override;
 
-    SensorTemperatura*
-    clonar() const override;
+    SensorTemperatura* clonar()
+        const override;
 };
 
 }

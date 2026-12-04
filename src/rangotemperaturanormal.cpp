@@ -1,8 +1,8 @@
-#include "ReglaTemperaturaNormal.h"
+#include "RangoTemperaturaNormal.h"
 
 namespace calidad {
 
-bool ReglaTemperaturaNormal::acepta(
+bool RangoTemperaturaNormal::acepta(
     double temperatura
 ) const {
 
@@ -10,4 +10,4 @@ bool ReglaTemperaturaNormal::acepta(
            temperatura <= 35.0;
 }
 
-}
+} // namespace calidad

@@ -8,6 +8,7 @@
 #include "CatalogoPrototipos.h"
 
 #include "ReglaPesoNormal.h"
+#include "RangoTemperaturaNormal.h"
 
 #include "CeldaInspeccion.h"
 #include "DatosTurno.h"
@@ -17,12 +18,15 @@ using namespace calidad;
 
 int main() {
 
-   ReglaPesoNormal reglaPeso;
+    ReglaPesoNormal reglaPeso;
 
-Bascula prototipoBascula(
-    "B-01",
-    &reglaPeso
-);
+    RangoTemperaturaNormal reglaTemp;
+
+    Bascula prototipoBascula(
+        "B-01",
+        &reglaPeso
+    );
+
     CalibradorLaser prototipoLaser(
         "L-01"
     );
@@ -32,7 +36,8 @@ Bascula prototipoBascula(
     );
 
     SensorTemperatura prototipoSensor(
-        "T-01"
+        "T-01",
+        &reglaTemp
     );
 
     CatalogoPrototipos catalogo;
@@ -96,25 +101,4 @@ Bascula prototipoBascula(
         {
             {"B-01", 2},
             {"L-01", 2},
-            {"T-01", 2},
-            {"V-01", 2}
-        }
-    );
-
-    if (
-        celda.reporte()
-        ==
-        esperado
-    ) {
-
-        std::cout
-            << "\nReporte correcto\n";
-    }
-    else {
-
-        std::cout
-            << "\nReporte con diferencias\n";
-    }
-
-    return 0;
-}
+            {"T-01",
