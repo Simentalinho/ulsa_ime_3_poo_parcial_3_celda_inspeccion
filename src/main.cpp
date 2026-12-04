@@ -17,11 +17,12 @@ using namespace calidad;
 
 int main() {
 
-    Bascula prototipoBascula(
-        "B-01",
-        new ReglaPesoNormal()
-    );
+   ReglaPesoNormal reglaPeso;
 
+Bascula prototipoBascula(
+    "B-01",
+    &reglaPeso
+);
     CalibradorLaser prototipoLaser(
         "L-01"
     );

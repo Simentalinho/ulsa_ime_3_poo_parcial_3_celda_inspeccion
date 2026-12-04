@@ -2,49 +2,43 @@
 
 namespace calidad {
 
+// Constructor de la báscula.
 Bascula::Bascula(
     const std::string& id,
     ReglaPeso* regla
 )
-: Dispositivo(id),
-  desfase_(0.4),
-  regla_(regla)
+    : Dispositivo(id),
+      desfase_(0.4),
+      regla_(regla)
 {
 }
 
-bool Bascula::inspeccionar(
-    const Pieza& pieza
-) const {
+// Inspecciona el peso y delega la decisión a ReglaPeso.
+bool Bascula::inspeccionar(const Pieza& pieza) const {
 
-    double pesoMedido =
-        pieza.peso()
-        +
-        desfase_;
+    if (regla_ == nullptr) {
+        return false;
+    }
 
-    return regla_->acepta(
-        pesoMedido
-    );
+    const double pesoMedido = pieza.peso() + desfase_;
+
+    return regla_->acepta(pesoMedido);
 }
 
-std::string
-Bascula::descripcion() const {
-
+// Devuelve la descripción del dispositivo.
+std::string Bascula::descripcion() const {
     return "Bascula";
 }
 
+// Restablece el desfase mediante la calibración.
 bool Bascula::calibrar() {
-
     desfase_ = 0.0;
-
     return true;
 }
 
-Bascula*
-Bascula::clonar() const {
-
-    return new Bascula(
-        *this
-    );
+// Crea una copia de la báscula.
+Bascula* Bascula::clonar() const {
+    return new Bascula(*this);
 }
 
 }
