@@ -4,6 +4,7 @@
 
 #include "Dispositivo.h"
 #include "Calibrable.h"
+#include "ReglaPeso.h"
 
 namespace calidad {
 
@@ -12,12 +13,16 @@ class Bascula final
       public Calibrable {
 
 private:
+
     double desfase_;
+
+    ReglaPeso* regla_;
 
 public:
 
-    explicit Bascula(
-        const std::string& id
+    Bascula(
+        const std::string& id,
+        ReglaPeso* regla
     );
 
     bool inspeccionar(

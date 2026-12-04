@@ -3,10 +3,13 @@
 namespace calidad {
 
 Bascula::Bascula(
-    const std::string& id
+    const std::string& id,
+    ReglaPeso* regla
 )
 : Dispositivo(id),
-  desfase_(0.4) {
+  desfase_(0.4),
+  regla_(regla)
+{
 }
 
 bool Bascula::inspeccionar(
@@ -14,10 +17,13 @@ bool Bascula::inspeccionar(
 ) const {
 
     double pesoMedido =
-        pieza.peso() + desfase_;
+        pieza.peso()
+        +
+        desfase_;
 
-    return pesoMedido >= 10.0 &&
-           pesoMedido <= 15.0;
+    return regla_->acepta(
+        pesoMedido
+    );
 }
 
 std::string
