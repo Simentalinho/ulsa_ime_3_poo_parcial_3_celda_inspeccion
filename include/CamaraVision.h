@@ -6,24 +6,21 @@
 
 namespace calidad {
 
-class CamaraVision final
-    : public Dispositivo {
-
+class ReglaDefectosVisibles final {
 public:
+    bool acepta(int defectos) const;
+};
 
-    explicit CamaraVision(
-        const std::string& id
-    );
+class CamaraVision final : public Dispositivo {
+public:
+    explicit CamaraVision(const std::string& id);
 
-    bool inspeccionar(
-        const Pieza& pieza
-    ) const override;
+    bool inspeccionar(const Pieza& pieza) const override;
+    std::string descripcion() const override;
+    CamaraVision* clonar() const override;
 
-    std::string descripcion()
-        const override;
-
-    CamaraVision* clonar()
-        const override;
+private:
+    ReglaDefectosVisibles regla_;
 };
 
 }
