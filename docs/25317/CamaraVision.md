@@ -23,3 +23,11 @@ En una prueba aislada se llamó a la cámara mediante una referencia a `Disposit
 ## 4. Bitácora
 
 La primera versión revisada del repositorio tenía archivos de integración incompletos. Se probó la cámara por separado para comprobar su regla de inspección mientras se localizaba la versión completa del equipo.
+
+## Semestral: prototipo y delegación
+
+`CamaraVision::clonar()` crea una copia de la cámara con el mismo ID.
+`inspeccionar()` lee los defectos visibles de la pieza y delega la
+decisión a `ReglaDefectosVisibles::acepta()`. La regla acepta piezas
+con cero defectos. Cada clon tiene su propia copia de la regla
+porque la cámara guarda el colaborador por valor.
