@@ -21,7 +21,7 @@ Por esta razón los clones tienen estado independiente.
 Por ejemplo, calibrar una báscula clonada no modifica el prototipo almacenado en el catálogo ni afecta a futuras copias del mismo dispositivo.
 
 
-Decidimos delegar la regla de inspección.
+Decidimos delegar la regla de inspección, porqué?
 En lugar de que cada dispositivo contenga directamente toda la lógica para decidir si una pieza es aceptada o rechazada, esa decisión se mueve a un objeto colaborador especializado.
 Por ejemplo, SensorTemperatura delega la validación del rango permitido de temperatura a un objeto de regla.
 El dispositivo sigue siendo responsable de inspeccionar, pero delega el criterio utilizado para decidir el resultado.
